@@ -22,13 +22,19 @@ EXAMPLE = (
     "premium minimal, true colour, fills 80% of square frame, no hands, text or clutter."
 )
 
-ENTRY = TEMPLATE + "\n" + EXAMPLE
+def build_entry() -> str:
+    """Join formula and example, enforcing the gate before anything ships."""
+    entry = TEMPLATE + "\n" + EXAMPLE
+    # Sealed gate: 1-780 UTF-8 characters; brief: under 120 words in all.
+    assert 1 <= len(entry) <= 780, len(entry)
+    assert len(entry.split()) < 120, len(entry.split())
+    return entry
 
 
 def main() -> None:
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    (output_dir / "entry.txt").write_text(build_entry(), encoding="utf-8")
 
 
 if __name__ == "__main__":
